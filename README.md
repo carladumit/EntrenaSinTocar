@@ -1,14 +1,14 @@
 # EntrenaSinTocar
 
 App de Kotlin Multiplatform para entrenar en casa con el móvil o el ordenador.
-Ccuenta sentadillas y zancadas con la cámara, obedece órdenes **habladas**, **posturas** y **toques**, y contesta hablando.
+Cuenta sentadillas y zancadas con la cámara, obedece órdenes **habladas**, **posturas** y **toques**, y contesta hablando.
 Paquete: `com.carladumit.entrenasintocar`. Un solo `commonMain` para Android y escritorio.
 
 ## Intrucciones de ejecucción
 1. Android Studio → *File → Open* → esta carpeta. Espera a que Gradle sincronice (la primera vez hace falta Internet).
-2. **Ordenador:** ejecuta el módulo desktopApp [hot].
+2. **Ordenador:** ejecuta el módulo `desktopApp [hot]`.
    La primera vez descarga el modelo de postura (`~/.di-modelos`) y el de voz Vosk (`~/.vosk`, ~40 MB).
-3. **Móvil:** conecta el móvil (depuración USB) y ejecuta el módulo `androidApp` ▶. Necesita el servicio de voz de Google e Internet.
+3. **Móvil:** conecta el móvil (depuración USB) y ejecuta el módulo `androidApp`. Necesita el servicio de voz de Google e Internet.
 4. **Sin cámara o sin micrófono:** en Entrenamiento activa «Sin cámara: usar el maniquí» (deslizadores) y usa el campo «Orden escrita».
    No sustituyen al vídeo con cámara y micrófono reales.
 
