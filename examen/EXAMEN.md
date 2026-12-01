@@ -2,7 +2,7 @@
 
 ## Enlaces
 figma: https://www.figma.com/design/hhNLkLrWOAIYGYGHO8XRNB/Examen?node-id=0-1&p=f&t=Z52cQOiV17DBAfRy-0
-github: 
+github: https://github.com/carladumit/EntrenaSinTocar
 
 ## Parte 1
 ### Req. 1.4
