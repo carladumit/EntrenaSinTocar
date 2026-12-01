@@ -27,7 +27,8 @@ fun IndicadorMicro(estado: EstadoVoz, error: String?) {
     val (color, texto) = when (estado) {
         EstadoVoz.PARADO -> Color(0xFF9E9E9E) to "Pulsa el botón y habla"
         EstadoVoz.ESCUCHANDO -> Color(0xFFD32F2F) to "Te escucho…"
-        EstadoVoz.PROCESANDO -> Color(0xFFFFA000) to "Pensando…"
+        EstadoVoz.HABLANDO -> Color(0xFF2F3FD3) to "Estoy hablando: te escucho cuando acabe"
+        EstadoVoz.PROCESANDO -> Color(0xFF5D9E35) to "Entendido: pausa"
     }
     Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {

@@ -38,8 +38,8 @@ fun PantallaEntrenamiento(control: ControlEntrenamiento, reconocedor: Reconocedo
     // Una sola instrucción, la más importante en cada momento (Paso 5 del Tema 6).
     // requisito 4: en pausa o sin encuadre correcto la pantalla dice que NO cuenta
     val instruccion = when {
-        control.estado == Estado.LISTO -> "Listo. Di «empezar» o pon los brazos en cruz 2s"
-        control.estado == Estado.PAUSA -> "En pausa: no cuento. Brazos en cruz 2 s o «sigue»"
+        control.estado == Estado.LISTO -> "Listo. Di «empezar» o pon los brazos en cruz 3s"
+        control.estado == Estado.PAUSA -> "En pausa: no cuento. Brazos en cruz 3s o «sigue»"
         control.objetivoCumplido -> "¡Objetivo conseguido! Cambio de ejercicio en ${control.cuentaAtras}s (di «pausa» para frenarlo)"
         encuadre(control.postura) != Encuadre.CORRECTO -> "No cuento: colócate para que te vea entero"
         control.abajo -> "Bien, ahora sube"
@@ -90,7 +90,7 @@ fun PantallaEntrenamiento(control: ControlEntrenamiento, reconocedor: Reconocedo
             // Cámara con esqueleto + Marcador de encuadre: Cada postura va al control.
             CamaraConEsqueleto(control.postura) { control.nuevaPostura(it) }
 
-            Text("Postura de pausa (brazos en cruz, mantenla 2s)")
+            Text("Postura de pausa (brazos en cruz, mantenla 3s)")
             LinearProgressIndicator(
                 progress = { control.progresoCruz },
                 modifier = Modifier.fillMaxWidth()
@@ -131,6 +131,11 @@ fun PantallaEntrenamiento(control: ControlEntrenamiento, reconocedor: Reconocedo
                 enabled = control.estado == Estado.MARCHA && !control.objetivoCumplido,
                 modifier = Modifier.fillMaxWidth()
             ) { Text("+1 repetición") }
+
+            Button(
+                onClick = { control.recibir(Accion.CUANTAS, Origen.TOQUE) },
+                modifier = Modifier.fillMaxWidth()
+            ) { Text("¿Cuántas?") }
 
         }
     }

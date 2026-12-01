@@ -15,6 +15,7 @@ enum class Accion(val texto: String) {
     TERMINAR("Terminar"),
     AYUDA("Ayuda"),
     FAVORITO("Favorito"),
+    CUANTAS("Cuántas"),
 }
 
 /**
@@ -23,11 +24,12 @@ enum class Accion(val texto: String) {
  */
 private val SINONIMOS: Map<Accion, Set<String>> = mapOf(
     Accion.PAUSA to setOf("pausa", "pausar", "para", "parar", "detente"),
-    Accion.EMPEZAR to setOf("empezar", "empieza", "empezamos", "comenzar", "comienza", "sigue", "seguir", "continua", "continuar", "reanuda", "reanudar"),
+    Accion.EMPEZAR to setOf("empezar", "empieza", "empezamos", "comenzar", "comienza", "sigue", "seguir", "continua", "continuar", "reanuda", "reanudar", "vamos"),
     Accion.SIGUIENTE to setOf("siguiente", "proximo", "salta", "saltar"),
     Accion.TERMINAR to setOf("terminar", "termina", "acabar", "acaba", "finalizar", "finaliza"),
     Accion.AYUDA to setOf("ayuda", "ayudame", "socorro"),
     Accion.FAVORITO to setOf("favorito", "favorita", "favoritos", "favoritas"),
+    Accion.CUANTAS to setOf("cuantas"),
 )
 
 private fun sinTildes(s: String) = s.map {
@@ -67,10 +69,11 @@ object Frases {
     const val GUARDADO = "Rutina guardada entre tus preferidas"
     const val NO_ENTENDIDO = "No te he entendido"
     fun ejercicio(paso: Paso) = "${paso.ejercicio.nombre}, ${paso.objetivo} repeticiones"
+    fun llevas(hechas: Int, objetivo: Int) = "Llevas $hechas de $objetivo"
 }
 
 /** Texto de ayuda que se ve en pantalla  */
 const val TEXTO_AYUDA =
-    "Voz: «empezar» o «sigue» · «pausa» o «para» · «siguiente» · «terminar» · «ayuda» · «favorito» (en el Resumen).\n" +
-        "Postura: brazos en cruz 2 segundos para empezar, seguir o pausar.\n" +
-        "Toque: todos los botones hacen lo mismo que la voz."
+    "Voz: «empezar», «sigue» o «vamos» · «pausa» o «para» · «siguiente» · «terminar» · «cuántas» · «ayuda» · «favorito» (en el Resumen).\n" +
+            "Postura: brazos en cruz 3 segundos para empezar, seguir o pausar.\n" +
+            "Toque: todos los botones hacen lo mismo que la voz."

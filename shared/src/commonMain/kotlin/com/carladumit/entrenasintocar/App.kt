@@ -37,6 +37,7 @@ fun App() {
                 verticalArrangement = Arrangement.spacedBy(12.dp),
             ) {
                 when (control.pantalla) {
+                    Pantalla.BIENVENIDA -> PantallaBienvenida(control)
                     Pantalla.INICIO -> PantallaInicio(control)
                     Pantalla.ENTRENAMIENTO -> PantallaEntrenamiento(control, reconocedor)
                     Pantalla.RESUMEN -> PantallaResumen(control, reconocedor)

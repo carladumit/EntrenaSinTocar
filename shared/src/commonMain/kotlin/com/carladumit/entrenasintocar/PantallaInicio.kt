@@ -8,6 +8,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Button
 import androidx.compose.material3.Card
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
@@ -41,10 +42,10 @@ fun PantallaInicio(control: ControlEntrenamiento) {
                         ) {
                             Text("${r.nombre}: ${r.descripcion}")
 
-                            Button(
-                                onClick = { control.elegirRutina(r) },
-                            ) {
-                                Text("${r.nombre}")
+                            if (r == control.rutina) {
+                                Button(onClick = { control.elegirRutina(r) }) { Text(r.nombre) }
+                            } else {
+                                OutlinedButton(onClick = { control.elegirRutina(r) }) { Text(r.nombre) }
                             }
                         }
                     }

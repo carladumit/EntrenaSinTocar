@@ -20,7 +20,7 @@ enum class Encuadre(val texto: String, val color: Color) {
 
 /** Decide la variante a partir de la postura. */
 fun encuadre(p: Postura?): Encuadre {
-    if (p == null || p.puntos.values.none { it.confianza > 0.6f }) return Encuadre.SIN_PERSONA
+    if (p == null || p.puntos.values.none { it.confianza > 0.5f }) return Encuadre.SIN_PERSONA
     val necesarias = listOf(Parte.HOMBRO_IZQ, Parte.HOMBRO_DER, Parte.CADERA_IZQ, Parte.CADERA_DER, Parte.TOBILLO_IZQ, Parte.TOBILLO_DER)
     return if (necesarias.all { p.visible(it) != null }) Encuadre.CORRECTO else Encuadre.PARCIAL
 }

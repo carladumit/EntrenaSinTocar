@@ -26,6 +26,10 @@ class InterpretarTest {
     @Test fun listaVacia() = assertNull(interpretar(emptyList()))
     @Test fun buscaEnTodasLasAlternativas() = assertEquals(Accion.PAUSA, interpretar(listOf("paro", "pausa")))
     @Test fun usaLaPrimeraAlternativaQueSirve() = assertEquals(Accion.AYUDA, interpretar(listOf("hola", "ayuda", "pausa")))
+
+    @Test fun vamosEsEmpezar() = assertEquals(Accion.EMPEZAR, orden("vamos"))
+    @Test fun cuantas() = assertEquals(Accion.CUANTAS, orden("¿Cuántas?"))
+
 }
 
 /** Los dos umbrales y las rutinas. */
@@ -147,15 +151,15 @@ class ControlTest {
 
     @Test fun brazosEnCruzEmpiezaYDespuesPausa() {
         val b = Banco(); b.control.elegirRutina(RUTINA_SUAVE)
-        b.cruz(1500)
-        assertEquals(Estado.LISTO, b.control.estado)                 // 1,5 s no basta
+        b.cruz(2500)
+        assertEquals(Estado.LISTO, b.control.estado)                 // 2,5 s no basta
         b.bajarBrazos()
-        b.cruz(2000)
-        assertEquals(Estado.MARCHA, b.control.estado)                // 2 s: empezar
+        b.cruz(3000)
+        assertEquals(Estado.MARCHA, b.control.estado)                // 3 s: empezar
         assertEquals(Origen.POSTURA, b.control.ultimasOrdenes.last().origen)
         b.bajarBrazos()
-        b.cruz(2000)
-        assertEquals(Estado.PAUSA, b.control.estado)                 // otros 2 s: pausa
+        b.cruz(3000)
+        assertEquals(Estado.PAUSA, b.control.estado)                 // otros 3 s: pausa
         assertEquals(Accion.PAUSA, b.control.ultimasOrdenes.last().accion)
     }
 
@@ -218,5 +222,26 @@ class ControlTest {
         b.control.recibir(Accion.FAVORITO, Origen.TOQUE)
         assertTrue(b.dicho.isNotEmpty())
         for (f in b.dicho) assertNull(interpretar(listOf(f)), "La app dice una orden: «$f»")
+    }
+
+    @Test fun brazosEnCruz2Coma5SegundosNoPausa() {
+        val b = Banco().empezado()
+        b.cruz(2500)
+        assertEquals(Estado.MARCHA, b.control.estado)                // sigue en marcha
+        assertEquals(1, b.control.ultimasOrdenes.size)               // solo el «empezar» inicial
+    }
+
+    @Test fun brazosEnCruz3SegundosPausa() {
+        val b = Banco().empezado()
+        b.cruz(3000)
+        assertEquals(Estado.PAUSA, b.control.estado)
+        assertEquals(Accion.PAUSA, b.control.ultimasOrdenes.last().accion)
+        assertEquals(Origen.POSTURA, b.control.ultimasOrdenes.last().origen)
+    }
+
+    @Test fun laBarraDeCruzSeLlenaEnTresSegundos() {
+        val b = Banco(); b.control.elegirRutina(RUTINA_SUAVE)
+        b.cruz(1500)
+        assertEquals(0.5f, b.control.progresoCruz, 0.01f)            // a 1,5 s, la mitad
     }
 }

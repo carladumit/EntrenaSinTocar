@@ -9,7 +9,7 @@ import androidx.compose.runtime.setValue
 import kotlin.time.TimeSource
 
 /** Las tres pantallas de la app. */
-enum class Pantalla { INICIO, ENTRENAMIENTO, RESUMEN }
+enum class Pantalla { BIENVENIDA, INICIO, ENTRENAMIENTO, RESUMEN }
 
 /** LISTO = acabo de entrar y aún no he empezado. LISTO y PAUSA no cuentan; solo MARCHA cuenta. */
 enum class Estado { LISTO, MARCHA, PAUSA }
@@ -22,7 +22,7 @@ class Resultado(val ejercicio: Ejercicio, val hechas: Int, val objetivo: Int)
 
 const val ENFRIAMIENTO_MS = 1000L   // la misma acción repetida en menos de esto se ignora
 const val AVANCE_MS = 3000L         // tras llegar al objetivo, se espera esto antes de pasar al siguiente
-const val CRUZ_MS = 2000L           // los brazos en cruz se mantienen esto para que cuente como orden
+const val CRUZ_MS = 3000L           // los brazos en cruz se mantienen esto para que cuente como orden
 
 /** Reloj en milisegundos. Los tests lo cambian por uno falso para no tener que esperar de verdad. */
 internal fun relojPorDefecto(): Long = marcaInicial.elapsedNow().inWholeMilliseconds
@@ -46,8 +46,9 @@ class ControlEntrenamiento(
     private val reloj: () -> Long = ::relojPorDefecto,
 ) {
     // ---------- Estado que ve la pantalla (solo lectura desde fuera) ----------
-    var pantalla by mutableStateOf(Pantalla.INICIO)
+    var pantalla by mutableStateOf(Pantalla.BIENVENIDA)
         private set
+
     var rutina by mutableStateOf(RUTINA_SUAVE)
         private set
     var indice by mutableIntStateOf(0)                 // en qué ejercicio de la rutina vamos
@@ -112,6 +113,7 @@ class ControlEntrenamiento(
             Accion.SIGUIENTE -> if (entrenando) { pasarAlSiguiente(); true } else false
             Accion.TERMINAR -> if (entrenando) { terminar(); true } else false
             Accion.AYUDA -> { ayudaVisible = !ayudaVisible; if (ayudaVisible) hablar(Frases.AYUDA); true }
+            Accion.CUANTAS -> if (entrenando) { hablar(Frases.llevas(repeticiones, paso.objetivo)); true } else false
             Accion.FAVORITO ->
                 if (pantalla == Pantalla.RESUMEN) { favorito = !favorito; if (favorito) hablar(Frases.GUARDADO); true } else false
         }
@@ -217,6 +219,13 @@ class ControlEntrenamiento(
         ultimoTick = reloj()
         pantalla = Pantalla.ENTRENAMIENTO
         hablar(Frases.ejercicio(paso))
+    }
+
+
+    /** Bienvenida: deja la rutina marcada y pasa a Inicio, sin empezar a entrenar. */
+    fun marcarRutina(r: Rutina) {
+        rutina = r
+        pantalla = Pantalla.INICIO
     }
 
     fun volverAlInicio() {

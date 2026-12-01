@@ -56,7 +56,7 @@ fun CamaraConEsqueleto(postura: Postura?, alDetectar: (Postura) -> Unit) {
                 val pb = p.visible(b) ?: continue
                 drawLine(Color.Cyan, pa.enPantalla(), pb.enPantalla(), strokeWidth = 8f)
             }
-            p.puntos.values.filter { it.confianza > 0.6f }.forEach { drawCircle(Color.White, 8f, it.enPantalla()) }
+            p.puntos.values.filter { it.confianza > 0.5f }.forEach { drawCircle(Color.White, 8f, it.enPantalla()) }
         }
         // Componente de Figma encima de la cámara: le dice al usuario si se le ve bien.
         MarcadorEncuadre(encuadre(postura), Modifier.align(Alignment.TopCenter).padding(8.dp))

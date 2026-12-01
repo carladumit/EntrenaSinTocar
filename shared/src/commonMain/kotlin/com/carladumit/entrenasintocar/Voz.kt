@@ -3,7 +3,7 @@ package com.carladumit.entrenasintocar
 import androidx.compose.runtime.Composable
 
 /** Los tres momentos del micrófono. La pantalla los enseña para que el usuario sepa si le están oyendo. */
-enum class EstadoVoz { PARADO, ESCUCHANDO, PROCESANDO }
+enum class EstadoVoz { PARADO, ESCUCHANDO, HABLANDO, PROCESANDO }
 
 /**
  * Convierte voz en texto. Cada plataforma lo hace a su manera:

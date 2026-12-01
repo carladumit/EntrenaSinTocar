@@ -12,7 +12,7 @@ class Punto(val x: Float, val y: Float, val confianza: Float)
 /** Lo que devuelve el modelo en cada imagen. Vacío si no hay nadie. */
 class Postura(val puntos: Map<Parte, Punto>) {
     /** El punto solo si el modelo está bastante seguro de que se ve. */
-    fun visible(parte: Parte): Punto? = puntos[parte]?.takeIf { it.confianza > 0.6f }
+    fun visible(parte: Parte): Punto? = puntos[parte]?.takeIf { it.confianza > 0.5f }
 }
 
 /** Cámara frontal que avisa con la postura de cada imagen. En Android: CameraX + ML Kit. */

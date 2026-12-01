@@ -14,7 +14,7 @@ fun brazosEnCruz(p: Postura): Boolean {
 }
 
 /** Cuenta cuánto tiempo seguido se mantiene una postura. Avisa una vez al llegar a [duracionMs]. */
-class PosturaMantenida(private val duracionMs: Long = 2000) {
+class PosturaMantenida(private val duracionMs: Long = CRUZ_MS) {
     private var desde: Long? = null
     private var avisado = false
     var progreso = 0f
