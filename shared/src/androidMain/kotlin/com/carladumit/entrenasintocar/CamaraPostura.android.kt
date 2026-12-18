@@ -19,7 +19,7 @@ private val PARTES = mapOf(
     Parte.TOBILLO_IZQ to PoseLandmark.LEFT_ANKLE, Parte.TOBILLO_DER to PoseLandmark.RIGHT_ANKLE,
 )
 
-private class AnalizadorPostura : Analizador<Postura> {
+internal class AnalizadorPostura : Analizador<Postura> {
     private val detector = PoseDetection.getClient(
         PoseDetectorOptions.Builder().setDetectorMode(PoseDetectorOptions.STREAM_MODE).build()
     )

@@ -6,6 +6,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Button
+import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Card
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -43,6 +44,7 @@ fun PantallaInicio(control: ControlEntrenamiento) {
 
                             Button(
                                 onClick = { control.elegirRutina(r) },
+                                modifier = Modifier.botonGrande(),
                             ) {
                                 Text("${r.nombre}")
                             }
@@ -50,6 +52,13 @@ fun PantallaInicio(control: ControlEntrenamiento) {
                     }
 
                     Spacer(modifier = Modifier.height(12.dp))
+                }
+
+                // Zona RA (cámara trasera): colocar la esterilla y buscar la distancia antes de entrenar.
+                Text("Antes de entrenar", style = MaterialTheme.typography.titleLarge)
+                Text("En la Zona RA usarás la cámara trasera para colocar la esterilla y ver a qué distancia dejar el móvil.")
+                OutlinedButton(onClick = { control.irAZonaRA() }, modifier = Modifier.fillMaxWidth().botonGrande()) {
+                    Text("Ir a la Zona RA")
                 }
             }
     }

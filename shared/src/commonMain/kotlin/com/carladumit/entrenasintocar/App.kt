@@ -38,6 +38,7 @@ fun App() {
             ) {
                 when (control.pantalla) {
                     Pantalla.INICIO -> PantallaInicio(control)
+                    Pantalla.ZONA_RA -> PantallaZonaRA(control, reconocedor)
                     Pantalla.ENTRENAMIENTO -> PantallaEntrenamiento(control, reconocedor)
                     Pantalla.RESUMEN -> PantallaResumen(control, reconocedor)
                 }
@@ -73,7 +74,7 @@ fun ControlVoz(control: ControlEntrenamiento, reconocedor: Reconocedor) {
             Button(
                 onClick = { reconocedor.escuchar { control.alOirVoz(it) } },
                 enabled = reconocedor.estado == EstadoVoz.PARADO,
-                modifier = Modifier.fillMaxWidth(),
+                modifier = Modifier.fillMaxWidth().botonGrande(),
             ) { Text("Usar control por voz") }
 
             if (control.ultimaFrase.isNotEmpty()) Text("Has dicho: ${control.ultimaFrase}")
@@ -102,7 +103,7 @@ fun OrdenEscrita(control: ControlEntrenamiento) {
             label = { Text("Orden escrita (pruebas)") }, modifier = Modifier.weight(1f),
         )
 
-        Button(onClick = { control.alOirVoz(listOf(texto)); texto = "" }) { Text("Enviar") }
+        Button(onClick = { control.alOirVoz(listOf(texto)); texto = "" }, modifier = Modifier.botonGrande()) { Text("Enviar") }
     }
 }
 

@@ -35,18 +35,19 @@ private val HUESOS = listOf(
  * Cámara con el esqueleto y el marcador de encuadre encima. La usan todos los pasos del tema.
  * Con el interruptor «Sin cámara» se usa el maniquí (Maniqui.kt): dos deslizadores mueven la rodilla
  * y los brazos, y [alDetectar] recibe la postura igual que si viniera de la cámara.
+ * Con cámara, UNA sola cámara frontal da postura y gesto (Tema 6 + Tema 7); sin cámara, el gesto se elige con botones.
  */
 @Composable
-fun CamaraConEsqueleto(postura: Postura?, alDetectar: (Postura) -> Unit) {
+fun CamaraConEsqueleto(postura: Postura?, alDetectarGesto: (Gesto) -> Unit = {}, alDetectar: (Postura) -> Unit) {
     var sinCamara by remember { mutableStateOf(false) }
     Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
         Switch(checked = sinCamara, onCheckedChange = { sinCamara = it })
         Text("Sin cámara: usar el maniquí")
     }
-    if (sinCamara) Maniqui(alDetectar)
+    if (sinCamara) { Maniqui(alDetectar); SimuladorGestos(alDetectarGesto) }
 
     Box(Modifier.fillMaxWidth().aspectRatio(3f / 4f).background(Color.DarkGray)) {
-        if (!sinCamara) CamaraPostura(Modifier.fillMaxSize(), alDetectar)
+        if (!sinCamara) CamaraPosturaGestos(Modifier.fillMaxSize()) { p, g -> alDetectar(p); alDetectarGesto(g) }
         Canvas(Modifier.fillMaxSize()) {
             val p = postura ?: return@Canvas
             // De 0..1 a píxeles de la pantalla.

@@ -34,6 +34,9 @@ kotlin {
             implementation(libs.camerax.lifecycle)
             implementation(libs.camerax.view)
             implementation(libs.mlkit.pose)           // Tema 6: postura en Android
+            implementation(libs.mlkit.face)           // Tema 7: cara y sonrisa en Android
+            implementation(libs.mediapipe.tasks.vision) // Tema 7: gestos en Android
+            implementation(libs.sceneview.ar)         // Tema 8: realidad aumentada en Android
         }
         jvmMain.dependencies {
             implementation(libs.opencv)               // Tema 6: cámara y postura en escritorio

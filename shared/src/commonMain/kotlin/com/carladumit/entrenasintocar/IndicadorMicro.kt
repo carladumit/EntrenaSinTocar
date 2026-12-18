@@ -30,7 +30,8 @@ fun IndicadorMicro(estado: EstadoVoz, error: String?) {
         EstadoVoz.PROCESANDO -> Color(0xFFFFA000) to "Pensando…"
     }
     Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
-        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        // Accesibilidad: región viva, el lector de pantalla anuncia cada cambio (color + texto).
+        Row(Modifier.regionViva(), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             Box(Modifier.size(16.dp).background(color, CircleShape))
             Text(texto, style = MaterialTheme.typography.titleMedium)
         }

@@ -16,7 +16,7 @@ private val PARTES = mapOf(
  * Escritorio: el mismo modelo que usa MediaPipe (versión ONNX de OpenCV Zoo), ejecutado con OpenCV.
  * Funciona bien si la persona ocupa casi toda la imagen, como al entrenar delante de la cámara.
  */
-private class AnalizadorPosturaEscritorio : AnalizadorEscritorio<Postura> {
+internal class AnalizadorPosturaEscritorio : AnalizadorEscritorio<Postura> {
     private val red = Dnn.readNet(modelo("pose_estimation_mediapipe_2023mar.onnx"))
 
     override fun analizar(imagen: Mat): Postura {

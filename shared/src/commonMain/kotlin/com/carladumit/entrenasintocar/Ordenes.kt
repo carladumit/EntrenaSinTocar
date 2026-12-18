@@ -5,7 +5,7 @@ package com.carladumit.entrenasintocar
  */
 
 /** De dónde llega una orden */
-enum class Origen(val texto: String) { VOZ("voz"), POSTURA("postura"), TOQUE("toque") }
+enum class Origen(val texto: String) { VOZ("voz"), GESTO("gesto"), POSTURA("postura"), CARA("cara"), TOQUE("toque") }
 
 /** Las seis acciones del mapa de órdenes. Da igual cómo se pidan: todas son lo mismo para la app. */
 enum class Accion(val texto: String) {
@@ -15,6 +15,8 @@ enum class Accion(val texto: String) {
     TERMINAR("Terminar"),
     AYUDA("Ayuda"),
     FAVORITO("Favorito"),
+    COLOCAR("Colocar esterilla"),   // Zona RA
+    QUITAR("Quitar esterilla"),     // Zona RA
 }
 
 /**
@@ -28,6 +30,8 @@ private val SINONIMOS: Map<Accion, Set<String>> = mapOf(
     Accion.TERMINAR to setOf("terminar", "termina", "acabar", "acaba", "finalizar", "finaliza"),
     Accion.AYUDA to setOf("ayuda", "ayudame", "socorro"),
     Accion.FAVORITO to setOf("favorito", "favorita", "favoritos", "favoritas"),
+    Accion.COLOCAR to setOf("colocar", "coloca", "colocamos"),
+    Accion.QUITAR to setOf("quitar", "quita", "quitamos"),
 )
 
 private fun sinTildes(s: String) = s.map {
@@ -66,11 +70,15 @@ object Frases {
     const val AYUDA = "Puedes manejarme con la voz, con los brazos en cruz o tocando la pantalla. Las órdenes están escritas en pantalla"
     const val GUARDADO = "Rutina guardada entre tus preferidas"
     const val NO_ENTENDIDO = "No te he entendido"
+    const val ESTERILLA_PUESTA = "Esterilla en su sitio"
+    const val ESTERILLA_RETIRADA = "Esterilla retirada"
     fun ejercicio(paso: Paso) = "${paso.ejercicio.nombre}, ${paso.objetivo} repeticiones"
 }
 
 /** Texto de ayuda que se ve en pantalla  */
 const val TEXTO_AYUDA =
-    "Voz: «empezar» o «sigue» · «pausa» o «para» · «siguiente» · «terminar» · «ayuda» · «favorito» (en el Resumen).\n" +
+    "Voz: «empezar» o «sigue» · «pausa» o «para» · «siguiente» · «terminar» · «ayuda» · «favorito» (en el Resumen) · «colocar» y «quitar» (en la Zona RA).\n" +
+        "Gestos: ✋ palma abierta = pausa · 👍 pulgar arriba = siguiente ejercicio.\n" +
         "Postura: brazos en cruz 2 segundos para empezar, seguir o pausar.\n" +
+        "Cara: sonríe 0,8 segundos en el Resumen para guardar como favorito.\n" +
         "Toque: todos los botones hacen lo mismo que la voz."
